@@ -1,5 +1,5 @@
 # Ex02 Django ORM Web Application
-## Date: 
+## Date: 27-11-2026
 
 ## AIM
 To develop a Django Application to store and retrieve data from a Vehicle Service Database platform using Object Relational Mapping(ORM).
@@ -31,10 +31,93 @@ Apply the migration files of the created app to the database
 Execute Django admin using localhost and create details for 10 entries
 
 ## PROGRAM
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Orders</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        th {
+            background-color: #ffffff;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+
+        tr:hover {
+            background-color: #e2e8f0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Food Order Management</h1>
+
+    <table>
+
+        <tr>
+            <th>S. No.</th>
+            <th>Customer Name</th>
+            <th>Food Item</th>
+            <th>Quantity</th>
+            <th>Price (₹)</th>
+            <th>Is Delivered</th>
+        </tr>
+
+        {% for order in orders %}
+
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ order.customer_name }}</td>
+            <td>{{ order.food_item }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>{{ order.price }}</td>
+
+            <td>
+                {% if order.is_delivered %}
+                    Yes
+                {% else %}
+                    No
+                {% endif %}
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
 
 
 
 ## OUTPUT
+<img width="1908" height="1030" alt="image" src="https://github.com/user-attachments/assets/48fbf78b-2778-4803-a15b-63c0d7c4420c" />
 
 
 
