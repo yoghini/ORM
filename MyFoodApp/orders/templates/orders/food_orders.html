@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Orders</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        th {
+            background-color: #ffffff;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+
+        tr:hover {
+            background-color: #e2e8f0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Food Order Management</h1>
+
+    <table>
+
+        <tr>
+            <th>S. No.</th>
+            <th>Customer Name</th>
+            <th>Food Item</th>
+            <th>Quantity</th>
+            <th>Price (₹)</th>
+            <th>Is Delivered</th>
+        </tr>
+
+        {% for order in orders %}
+
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ order.customer_name }}</td>
+            <td>{{ order.food_item }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>{{ order.price }}</td>
+
+            <td>
+                {% if order.is_delivered %}
+                    Yes
+                {% else %}
+                    No
+                {% endif %}
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
